@@ -32,17 +32,3 @@ def get_user_safe():
     return str(result)
 
 # ✅ Fix 4: Sem Path Traversal — valida o nome do arquivo
-ALLOWED_FILES = {"report.txt", "status.txt"}
-
-@app.route('/file')
-def read_file():
-    filename = request.args.get('name')
-    if filename not in ALLOWED_FILES:
-        return "File not allowed", 403
-    filepath = os.path.join("/var/data", filename)
-    with open(filepath, 'r') as f:
-        return f.read()
-
-if __name__ == '__main__':
-    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
-    app.run(debug=debug_mode)
